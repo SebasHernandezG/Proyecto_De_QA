@@ -1,0 +1,31 @@
+PASS tests/validacion.unit.test.js
+  Validación de entradas
+    √ recorta texto válido y respeta el patrón (3 ms)
+    √ acepta valor opcional ausente: undefined (1 ms)
+    √ acepta valor opcional ausente: null
+    √ acepta valor opcional ausente: 
+    √ rechaza texto inválido: ausente (19 ms)
+    √ rechaza texto inválido: numérico (1 ms)
+    √ rechaza texto inválido: solo espacios (1 ms)
+    √ rechaza texto inválido: etiqueta HTML (3 ms)
+    √ rechaza texto inválido: carácter de control (1 ms)
+    √ rechaza texto inválido: patrón incorrecto (1 ms)
+    √ acepta ID positivo válido: 1
+    √ acepta ID positivo válido: 1
+    √ acepta ID positivo válido: 2147483647 (1 ms)
+    √ rechaza ID fuera de rango o mal formado: 0
+    √ rechaza ID fuera de rango o mal formado: -1 (1 ms)
+    √ rechaza ID fuera de rango o mal formado: 1.5 (1 ms)
+    √ rechaza ID fuera de rango o mal formado: 1abc (1 ms)
+    √ rechaza ID fuera de rango o mal formado: 2147483648 (1 ms)
+    √ rechaza ID fuera de rango o mal formado: 9007199254740991
+    √ listaIds normaliza números y elimina repetidos conservando el orden (2 ms)
+    √ rechaza lista inválida
+    √ rechaza lista inválida (1 ms)
+    √ rechaza lista inválida (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       23 passed, 23 total
+Snapshots:   0 total
+Time:        0.783 s, estimated 1 s
+Ran all test suites matching tests/validacion.unit.test.js.
