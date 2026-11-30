@@ -1,0 +1,13 @@
+# Documentación de pruebas
+
+Esta carpeta contendrá los entregables de QA del curso ISW-622 para Biblioteca Universitaria.
+
+## Documentos previstos
+
+1. Plan de pruebas: objetivo, alcance, responsables, estrategia, recursos, calendario, riesgos y criterios de aceptación por tipo de prueba.
+2. Casos de prueba: identificador, entorno, precondiciones, pasos, resultado esperado y prioridad.
+3. Registro de ejecución: fecha, versión o commit, ejecutor, resultado real, estado y enlace a evidencia.
+4. Registro de defectos: reproducción, resultado esperado y obtenido, prioridad, severidad, estado y corrección verificada.
+5. Informe: resumen de pruebas unitarias, funcionales, regresión, seguridad y usabilidad; evaluación y recomendaciones.
+
+Los documentos se completarán con resultados observados. Los datos personales de contacto y las credenciales se conservarán únicamente en la copia de entrega privada, no en este repositorio público.

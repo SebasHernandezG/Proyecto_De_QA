@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración | Biblioteca Universitaria UTN</title>
+
+  <link rel="stylesheet" href="/admin.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div>
+      <h1>📚 Biblioteca Universitaria</h1>
+      <p>Universidad Técnica Nacional | Administración</p>
+      <a href="/biblioteca.html" class="enlace-color-heredado">Módulo de biblioteca</a>
+    </div>
+
+    <div class="acciones-cabecera">
+      <a class="btn-salir enlace-auditoria" href="/auditoria.html">
+        Auditoría
+      </a>
+
+      <button class="btn-salir" id="btnSalir">
+        Cerrar sesión
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido" class="oculto">
+
+    <!-- BIENVENIDA -->
+    <section class="bienvenida">
+      <h2>Panel de administración</h2>
+      <p id="bienvenidaUsuario">
+        Bienvenido al sistema.
+      </p>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section class="tarjetas">
+
+      <div class="tarjeta">
+        <h3>Usuarios registrados</h3>
+        <strong id="totalUsuarios">0</strong>
+      </div>
+
+      <div class="tarjeta">
+        <h3>SuperAdministradores</h3>
+        <strong id="totalAdministradores">0</strong>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Bibliotecarios</h3>
+        <strong id="totalBibliotecarios">0</strong>
+      </div>
+
+    </section>
+
+    <!-- GESTIÓN DE USUARIOS -->
+    <section class="panel">
+
+      <div class="panel-cabecera">
+        <h3>Gestión de usuarios</h3>
+
+        <button class="btn-principal" id="btnNuevoUsuario">
+          + Nuevo usuario
+        </button>
+      </div>
+
+      <div
+        id="mensajePanel"
+        class="mensaje oculto"
+        role="status"
+        aria-live="polite">
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Identificación</th>
+              <th>Nombre</th>
+              <th>Usuario</th>
+              <th>Correo</th>
+              <th>Rol</th>
+              <th>Permisos</th>
+              <th>Último inicio de sesión</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody id="tablaUsuarios">
+            <tr>
+              <td colspan="9">
+                Cargando usuarios...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- FORMULARIO DE REGISTRO -->
+    <section
+      class="panel oculto margen-superior-25"
+      id="panelNuevoUsuario">
+
+      <div class="panel-cabecera">
+        <h3>Registrar nuevo bibliotecario</h3>
+
+        <button type="button" id="btnCancelarRegistro">
+          Cancelar
+        </button>
+      </div>
+
+      <form id="formNuevoUsuario">
+
+        <div class="form-grid">
+
+          <div class="campo">
+            <label for="nuevaIdentificacion">
+              Identificación
+            </label>
+            <input
+              type="text"
+              id="nuevaIdentificacion"
+              required
+              maxlength="30">
+          </div>
+
+          <div class="campo">
+            <label for="nuevoNombre">
+              Nombre completo
+            </label>
+            <input
+              type="text"
+              id="nuevoNombre"
+              required
+              maxlength="150">
+          </div>
+
+          <div class="campo">
+            <label for="nuevoUsername">
+              Nombre de usuario
+            </label>
+            <input
+              type="text"
+              id="nuevoUsername"
+              required
+              maxlength="60">
+          </div>
+
+          <div class="campo">
+            <label for="nuevoCorreo">
+              Correo electrónico
+            </label>
+            <input
+              type="email"
+              id="nuevoCorreo"
+              required
+              maxlength="150">
+          </div>
+
+          <div class="campo">
+            <label for="nuevaContrasena">
+              Contraseña
+            </label>
+            <input
+              type="password"
+              id="nuevaContrasena"
+              required
+              minlength="8"
+              autocomplete="new-password">
+          </div>
+
+          <div class="campo">
+            <label for="confirmarContrasena">
+              Confirmar contraseña
+            </label>
+            <input
+              type="password"
+              id="confirmarContrasena"
+              required
+              minlength="8"
+              autocomplete="new-password">
+          </div>
+
+        </div>
+
+        <p
+          id="mensajeRegistro"
+          role="status"
+          aria-live="polite">
+        </p>
+
+        <button
+          type="submit"
+          class="btn-principal"
+          id="btnGuardarUsuario">
+          Guardar usuario
+        </button>
+
+      </form>
+    </section>
+
+    <!-- FORMULARIO DE EDICIÓN -->
+    <section
+      class="panel oculto margen-superior-25"
+      id="panelEditarUsuario">
+
+      <div class="panel-cabecera">
+        <h3>Editar usuario</h3>
+
+        <button type="button" id="btnCancelarEdicion">
+          Cancelar
+        </button>
+      </div>
+
+      <form id="formEditarUsuario">
+
+        <input type="hidden" id="editarId">
+
+        <div class="form-grid">
+
+          <div class="campo">
+            <label for="editarIdentificacion">
+              Identificación
+            </label>
+            <input
+              type="text"
+              id="editarIdentificacion"
+              required
+              maxlength="30">
+          </div>
+
+          <div class="campo">
+            <label for="editarNombre">
+              Nombre completo
+            </label>
+            <input
+              type="text"
+              id="editarNombre"
+              required
+              maxlength="150">
+          </div>
+
+          <div class="campo">
+            <label for="editarUsername">
+              Nombre de usuario
+            </label>
+            <input
+              type="text"
+              id="editarUsername"
+              required
+              maxlength="60">
+          </div>
+
+          <div class="campo">
+            <label for="editarCorreo">
+              Correo electrónico
+            </label>
+            <input
+              type="email"
+              id="editarCorreo"
+              required
+              maxlength="150">
+          </div>
+
+          <div class="campo">
+            <label for="editarRol">
+              Rol del usuario
+            </label>
+            <select id="editarRol" required>
+              <option value="1">SuperAdministrador</option>
+              <option value="2">Auditor</option>
+              <option value="3">Bibliotecario</option>
+            </select>
+          </div>
+
+        </div>
+
+        <p
+          id="mensajeEdicion"
+          role="status"
+          aria-live="polite">
+        </p>
+
+        <button
+          type="submit"
+          class="btn-principal"
+          id="btnGuardarEdicion">
+          Guardar cambios
+        </button>
+
+      </form>
+    </section>
+
+    <!-- GESTIÓN DE ROLES Y PERMISOS (SOLO SUPERADMIN) -->
+    <section
+      class="panel oculto margen-superior-25"
+      id="panelRoles">
+
+      <div class="panel-cabecera">
+        <h3>Roles y permisos</h3>
+
+        <button class="btn-principal" id="btnNuevoRol">
+          + Nuevo rol
+        </button>
+      </div>
+
+      <div
+        id="mensajeRoles"
+        class="mensaje oculto"
+        role="status"
+        aria-live="polite">
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Rol</th>
+              <th>Descripción</th>
+              <th>Permisos</th>
+              <th>Usuarios</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody id="tablaRoles">
+            <tr>
+              <td colspan="6">
+                Cargando roles...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <form id="formRol" class="oculto margen-superior-25">
+
+        <h3 id="tituloFormRol">Nuevo rol</h3>
+
+        <input type="hidden" id="rolId">
+
+        <div class="form-grid">
+
+          <div class="campo">
+            <label for="rolNombre">
+              Nombre del rol
+            </label>
+            <input
+              type="text"
+              id="rolNombre"
+              required
+              minlength="3"
+              maxlength="50"
+              pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9][A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 _\-]*">
+          </div>
+
+          <div class="campo">
+            <label for="rolDescripcion">
+              Descripción
+            </label>
+            <input
+              type="text"
+              id="rolDescripcion"
+              maxlength="200">
+          </div>
+
+        </div>
+
+        <fieldset class="permisos-grid" id="rolPermisos">
+          <legend>Permisos del rol</legend>
+        </fieldset>
+
+        <p
+          id="mensajeFormRol"
+          role="status"
+          aria-live="polite">
+        </p>
+
+        <div class="form-acciones">
+          <button
+            type="submit"
+            class="btn-principal"
+            id="btnGuardarRol">
+            Guardar rol
+          </button>
+
+          <button type="button" id="btnCancelarRol">
+            Cancelar
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+  </main>
+
+  <script src="/js/sesion.js" defer></script>
+  <script src="/js/roles.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+
+</body>
+</html>
+
+
+

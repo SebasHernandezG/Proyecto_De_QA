@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditoría | Biblioteca Universitaria UTN</title>
+
+  <link rel="stylesheet" href="/auditoria.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+
+<body>
+
+  <header>
+    <div>
+      <h1>📚 Biblioteca Universitaria</h1>
+      <p>Universidad Técnica Nacional | Registro de auditoría</p>
+    </div>
+
+    <a class="btn-enlace btn-claro" href="/admin.html">
+      Volver al panel
+    </a>
+  </header>
+
+  <main id="contenido" class="oculto">
+
+    <section class="panel">
+
+      <div class="panel-cabecera">
+        <h2>Registro de auditoría</h2>
+
+        <div class="filtro">
+          <label for="filtroTipo">Tipo de evento</label>
+          <select id="filtroTipo">
+            <option value="">Todos</option>
+            <option value="LOGIN_EXITOSO">Inicio de sesión exitoso</option>
+            <option value="LOGIN_FALLIDO">Inicio de sesión fallido</option>
+            <option value="CAMBIO_ROL">Cambio de rol</option>
+            <option value="CAMBIO_PERMISOS">Cambio de permisos</option>
+            <option value="ACCESO_DENEGADO">Acceso denegado (403)</option>
+          </select>
+        </div>
+      </div>
+
+      <div
+        id="mensajeAuditoria"
+        class="mensaje oculto"
+        role="status"
+        aria-live="polite">
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha y hora</th>
+              <th>Evento</th>
+              <th>Usuario</th>
+              <th>IP</th>
+              <th>Método</th>
+              <th>Ruta</th>
+              <th>Detalle</th>
+            </tr>
+          </thead>
+
+          <tbody id="tablaAuditoria">
+            <tr>
+              <td colspan="7">Cargando registros...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="paginacion">
+        <span id="infoPagina"></span>
+
+        <div>
+          <button class="btn-principal" id="btnAnterior">Anterior</button>
+          <button class="btn-principal" id="btnSiguiente">Siguiente</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="/js/auditoria.js" defer></script>
+</body>
+</html>
+
+
