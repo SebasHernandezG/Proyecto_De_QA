@@ -5,7 +5,11 @@ describe('Validación de entradas', () => {
     expect(texto('  LIB-2026  ', 'Código', { patron: /^LIB-\d{4}$/ })).toBe('LIB-2026');
   });
 
-  test.each([undefined, null, ''])('acepta valor opcional ausente: %s', valor => {
+  test.each([
+    ['undefined', undefined],
+    ['null', null],
+    ['cadena vacía', '']
+  ])('acepta valor opcional ausente: %s', (_caso, valor) => {
     expect(texto(valor, 'Nota', { opcional: true })).toBeNull();
   });
 
