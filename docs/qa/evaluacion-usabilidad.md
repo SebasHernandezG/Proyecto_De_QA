@@ -1,9 +1,9 @@
 # Evaluación experta de usabilidad
 
-**Sistema:** Biblioteca Universitaria  
-**Curso:** ISW-622 Pruebas de Software, III-2026, SC-02  
-**Fecha:** 29 de noviembre de 2026  
-**Estado:** evaluación ejecutada; pendiente revisión del equipo
+- **Sistema:** Biblioteca Universitaria
+- **Curso:** ISW-622 Pruebas de Software, III-2026, SC-02
+- **Fecha:** 29 de noviembre de 2026
+- **Estado:** evaluación ejecutada; pendiente revisión del equipo
 
 ## 1. Objetivo y técnica
 
