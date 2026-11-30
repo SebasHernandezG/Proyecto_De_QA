@@ -71,8 +71,9 @@ const consultar = permitir(CREAR, EDITAR, BORRAR, VER_REPORTES);
 router.get('/libros', consultar, async (req, res) => {
   const q = req.query.q === undefined || req.query.q === '' ? '' : texto(req.query.q, 200, 'Búsqueda');
   const { rows } = await pool.query(
-    `SELECT id, isbn, titulo, autor, categoria, cantidad_disponible, ubicacion
-     FROM public.libros
+    `SELECT l.id, l.isbn, l.titulo, l.autor, l.categoria, l.cantidad_disponible, l.ubicacion,
+            EXISTS (SELECT 1 FROM public.prestamos p WHERE p.libro_id = l.id) AS tiene_historial
+     FROM public.libros l
      WHERE strpos(lower(titulo), lower($1)) > 0
         OR strpos(lower(autor), lower($1)) > 0
         OR strpos(lower(categoria), lower($1)) > 0

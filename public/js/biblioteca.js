@@ -101,13 +101,21 @@ async function cargarCatalogo() {
   tabla('libros', libros.map(libro => {
     const acciones = [];
     if (tiene('editar')) acciones.push(boton('Editar', () => editarLibro(libro)));
-    if (tiene('borrar')) acciones.push(boton('Eliminar', async () => {
-      if (!confirm('¿Eliminar este libro del catálogo?')) return;
-      await biblioteca('/libros/' + libro.id, 'DELETE');
-      if (libroEnEdicion?.id === libro.id) cerrarEdicion();
-      estado('Libro eliminado.');
-      await actualizar();
-    }));
+    if (tiene('borrar')) {
+      if (libro.tiene_historial) {
+        const aviso = document.createElement('p');
+        aviso.textContent = 'Tiene historial de préstamos. No se puede eliminar.';
+        acciones.push(aviso);
+      } else {
+        acciones.push(boton('Eliminar', async () => {
+          if (!confirm('¿Eliminar este libro del catálogo?')) return;
+          await biblioteca('/libros/' + libro.id, 'DELETE');
+          if (libroEnEdicion?.id === libro.id) cerrarEdicion();
+          estado('Libro eliminado.');
+          await actualizar();
+        }));
+      }
+    }
     const registro = fila(camposLibro.map(campo => libro[campo]), acciones);
     if (!acciones.length) registro.insertCell();
     return registro;
