@@ -3,7 +3,7 @@
 - **Sistema:** Biblioteca Universitaria
 - **Curso:** ISW-622 Pruebas de Software, III-2026, SC-02
 - **Fecha:** 29 de noviembre de 2026
-- **Estado:** evaluación ejecutada y revisada técnicamente; pendiente validación de Laura
+- **Estado:** recorrido experto registrado el 29 de noviembre. Revisión documental de tareas, indicadores y capturas completada el 30 de noviembre.
 
 ## 1. Objetivo y técnica
 
@@ -74,7 +74,19 @@ Esta evaluación **no incluye participantes humanos**. Por ello no se atribuyen 
 
 Las capturas se pueden regenerar en el entorno local con `python scripts/capturar-ux.py`, siempre que exista el `.env` local con las cuentas ficticias y el libro usado para UX-002.
 
-## 6. Evaluación y límites
+## 6. Revisión de las capturas
+
+| Evidencia | Observación verificable | Correspondencia con el recorrido |
+| --- | --- | --- |
+| UX-01 | Campos de correo y contraseña etiquetados, con botón de ingreso visible. | Pantalla inicial de UX-T01. |
+| UX-02 | El panel muestra la sesión ficticia con rol SuperAdmin y enlaces a Biblioteca y Auditoría. | Estado posterior de UX-T01. |
+| UX-03 | Se ven los módulos de biblioteca, el título editado y el selector de libros fuera del ancho de su tarjeta. | UX-T02, estado posterior de UX-T05 y hallazgo UX-001. |
+| UX-04 | Filtro de inicio fallido seleccionado, texto de ausencia de registros y página 1 de 1. | Resultado de UX-T13. |
+| UX-05 | Mensaje sobre el historial de préstamos, columna de acciones visible y fila con ubicación QA-1. El selector vuelve a sobresalir. | Estado posterior de UX-T10 y respaldo visual de UX-001 y UX-002. La secuencia de confirmación se documenta en UX-T10. |
+
+Las capturas UX-03 y UX-05 miden 434 px de ancho frente al viewport configurado de 390 px, una diferencia de 44 px. La revisión conservó el conteo de 14 tareas, 13 completadas y una parcial, a partir del registro UX-T01 a UX-T14. Las capturas muestran estados puntuales. La secuencia y los resultados intermedios proceden de la tabla del recorrido.
+
+## 7. Evaluación y límites
 
 Los flujos principales ofrecen mensajes de confirmación comprensibles y permiten completar las operaciones probadas. Los dos hallazgos afectan principalmente a la prevención de errores y al uso móvil. Se recomienda atender UX-001 antes de utilizar la aplicación habitualmente en teléfonos y mejorar UX-002 en la siguiente iteración.
 
