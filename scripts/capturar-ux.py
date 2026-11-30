@@ -54,6 +54,8 @@ def main():
 
         page.goto(BASE + "/auditoria.html", wait_until="networkidle")
         page.get_by_role("heading", name="Registro de auditoría").wait_for()
+        page.locator("#filtroTipo").select_option(label="Inicio de sesión fallido")
+        page.get_by_text("No hay registros para mostrar.").wait_for()
         capture(page, "UX-04-auditoria-movil.png")
         browser.close()
 

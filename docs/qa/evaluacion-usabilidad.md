@@ -3,7 +3,7 @@
 - **Sistema:** Biblioteca Universitaria
 - **Curso:** ISW-622 Pruebas de Software, III-2026, SC-02
 - **Fecha:** 29 de noviembre de 2026
-- **Estado:** evaluación ejecutada; pendiente revisión del equipo
+- **Estado:** evaluación ejecutada y revisada técnicamente; pendiente validación de Laura
 
 ## 1. Objetivo y técnica
 

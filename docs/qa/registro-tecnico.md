@@ -27,4 +27,4 @@ Se crearon tres cuentas ficticias locales con los roles SuperAdmin, Auditor y Bi
 - Resultado observado: 6 suites aprobadas, **113 pruebas aprobadas, 0 fallidas y 0 omitidas**.
 - Evidencia: [EV-003-suite-completa.txt](../../evidencias/EV-003-suite-completa.txt).
 
-Las suites originales del sistema cubren principalmente seguridad, acceso y sesión. La ejecución aprobada todavía no sustituye la documentación de casos funcionales, regresión ni la prueba de usabilidad requerida para la entrega.
+Las suites originales del sistema cubren principalmente seguridad, acceso y sesión. La ejecución aprobada todavía no sustituye la documentación de casos funcionales ni de regresión. La evaluación experta de usabilidad está registrada por separado en [evaluacion-usabilidad.md](evaluacion-usabilidad.md).
