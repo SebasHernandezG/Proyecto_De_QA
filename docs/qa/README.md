@@ -11,3 +11,8 @@ Esta carpeta contendrá los entregables de QA del curso ISW-622 para Biblioteca 
 5. Informe: resumen de pruebas unitarias, funcionales, regresión, seguridad y usabilidad; evaluación y recomendaciones.
 
 Los documentos se completarán con resultados observados. Los datos personales de contacto y las credenciales se conservarán únicamente en la copia de entrega privada, no en este repositorio público.
+
+## Resultados disponibles
+
+- [Registro técnico inicial](registro-tecnico.md): ejecución de pruebas automatizadas.
+- [Evaluación experta de usabilidad](evaluacion-usabilidad.md): recorrido de tareas, indicadores, hallazgos y capturas móviles.
