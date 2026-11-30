@@ -14,5 +14,5 @@ Los documentos se completarán con resultados observados. Los datos personales d
 
 ## Resultados disponibles
 
-- [Registro técnico inicial](registro-tecnico.md): ejecución de pruebas automatizadas.
+- [Registro técnico](registro-tecnico.md): línea base, recorridos finales y regresión de la suite.
 - [Evaluación experta de usabilidad](evaluacion-usabilidad.md): recorrido de tareas, indicadores, hallazgos y capturas móviles.

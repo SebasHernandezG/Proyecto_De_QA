@@ -72,7 +72,7 @@ Esta evaluación **no incluye participantes humanos**. Por ello no se atribuyen 
 - [UX-04-auditoria-movil.png](../../evidencias/ux/UX-04-auditoria-movil.png): filtro y registro.
 - [UX-05-eliminacion-restringida.png](../../evidencias/ux/UX-05-eliminacion-restringida.png): restricción de borrado y controles móviles.
 
-Las capturas se pueden regenerar en el entorno local con `python scripts/capturar-ux.py`, siempre que exista el `.env` local con las cuentas ficticias y el libro usado para UX-002.
+Las capturas históricas pueden regenerarse desde la versión `6783b62` en un entorno local, con `python scripts/capturar-ux.py`, el `.env` de QA y el libro con historial usado para UX-002. En la versión corregida el control «Eliminar» deja de aparecer para ese libro.
 
 ## 6. Revisión de las capturas
 
@@ -91,3 +91,7 @@ Las capturas UX-03 y UX-05 miden 434 px de ancho frente al viewport configurado 
 Los flujos principales ofrecen mensajes de confirmación comprensibles y permiten completar las operaciones probadas. Los dos hallazgos afectan principalmente a la prevención de errores y al uso móvil. Se recomienda atender UX-001 antes de utilizar la aplicación habitualmente en teléfonos y mejorar UX-002 en la siguiente iteración.
 
 La evaluación cubrió una cuenta SuperAdmin y una base local ficticia. No constituye una prueba con usuarios, no mide tiempos ni satisfacción y no revisa todas las combinaciones de rol, datos o tamaño de pantalla. Las pruebas automatizadas de seguridad y permisos están registradas por separado en [registro-tecnico.md](registro-tecnico.md).
+
+## 8. Verificación de las correcciones
+
+El 30 de noviembre se verificó `d645ad5` con Edge y un viewport de 390 × 844 px. UX-001 quedó corregido: la página y el viewport midieron 390 px de ancho, el selector se mantuvo dentro de su tarjeta y la tabla conservó el desplazamiento interno. UX-002 quedó corregido: el libro con historial mostró la explicación directamente y la acción de borrado no apareció. Ambos resultados están registrados en [EV-004](../../evidencias/EV-004-recorridos-finales.txt).

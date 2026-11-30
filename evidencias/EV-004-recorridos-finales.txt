@@ -1,0 +1,23 @@
+EV-004 | Recorridos funcionales, regresión de navegador y verificación de usabilidad
+Versión evaluada: d645ad5 | Base PostgreSQL aislada y cuentas ficticias
+
+Fecha: 2026-11-30T17:43:32-06:00 | Windows | PostgreSQL 18 | Node.js 26.13.0
+Edge 158.0.4370.45 / Chromium, viewport 1440 x 900 y 390 x 844
+FUN-01 APROBADO | Inicio de sesión válido y acceso al catálogo.
+FUN-02 APROBADO | Búsqueda limitada a un resultado y catálogo restaurado al limpiar.
+FUN-03 APROBADO | Alta, edición persistente y eliminación de libro sin historial.
+FUN-04 APROBADO | Socio registrado y disponible en el selector de préstamo.
+FUN-05 APROBADO | Préstamo activo y disponibilidad de 1 a 0.
+FUN-06 APROBADO | Libro agotado excluido del selector, saldo y préstamo activo conservados.
+FUN-07 APROBADO | Devolución persistente y disponibilidad restaurada de 0 a 1.
+FUN-08 APROBADO | Solo figura el préstamo vencido activo, con atraso positivo. Vigente y devuelto excluidos.
+FUN-09 APROBADO | Nombre del usuario de prueba persistió tras recargar.
+FUN-10 APROBADO | Rol y permiso persistieron tras recargar y reabrir el formulario.
+FUN-11 APROBADO | Auditoría mostró fecha, evento de inicio exitoso y cuenta ficticia.
+REG-01 APROBADO | Segunda sesión y datos independientes de libro. Flujo crítico completo, saldo inicial y final 1.
+SEG-01 APROBADO | Auditor consultó el catálogo sin controles de escritura.
+SEG-02 APROBADO | Tras cerrar sesión, reabrir Biblioteca exigió autenticarse.
+USA-01 APROBADO | Acceso móvil completo con los controles disponibles y panel de bienvenida visible.
+UX-001 APROBADO | Selector contenido y tabla con desplazamiento interno; viewport y página de 390 px.
+UX-002 APROBADO | Verificación de corrección: libro con historial visible y aviso previo, sin acción de borrado.
+USA-02 APROBADO | Búsqueda y consulta de auditoría móvil completadas. Estado del ancho informado por separado.

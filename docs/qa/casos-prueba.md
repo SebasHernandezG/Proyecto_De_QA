@@ -40,3 +40,5 @@
 ## Registro de ejecución
 
 Por cada ejecución guardar código de caso, fecha, commit, ejecutor, entorno efectivo, datos ficticios de referencia, resultado real, estado, enlace a evidencia y defecto asociado cuando aplique. Para defectos conservar pasos, resultado esperado y obtenido, prioridad, severidad y estado. Consultar el [plan](plan-pruebas.md) para calcular la aprobación por tipo.
+
+La verificación final de la versión `d645ad5` está documentada en [EV-004](../../evidencias/EV-004-recorridos-finales.txt) para los recorridos de navegador y en [EV-005](../../evidencias/EV-005-regresion-final.txt) para la suite de regresión que incluye UNI-01.

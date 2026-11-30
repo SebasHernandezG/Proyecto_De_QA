@@ -1,0 +1,20 @@
+EV-005 | Suite final de regresión
+Fecha: 30 de noviembre de 2026 | Versión evaluada: d645ad5
+Windows | Node.js 26.13.0 | npm 11.20.0 | PostgreSQL 18 aislado
+Comando: npm test -- --reporters=default
+
+> biblioteca-universitaria@1.0.0 test
+> jest --runInBand --reporters=default
+
+PASS tests/seguridad.test.js (9.175 s)
+PASS tests/auditoria.test.js (8.167 s)
+PASS tests/permisos-seguridad.test.js (66.379 s)
+PASS tests/biblioteca-seguridad.test.js
+PASS tests/validacion.unit.test.js
+PASS tests/sesion.test.js (62.623 s)
+
+Test Suites: 6 passed, 6 total
+Tests:       113 passed, 113 total
+Snapshots:   0 total
+Time:        151.649 s
+Ran all test suites.
