@@ -9,6 +9,22 @@ Fecha: 29 de noviembre de 2026. Sistema bajo prueba: Biblioteca Universitaria. E
 - Resultado observado: 1 suite aprobada, 23 pruebas aprobadas, 0 fallidas.
 - Evidencia: [EV-001-validacion-unitaria.txt](../../evidencias/EV-001-validacion-unitaria.txt).
 
-## Pendiente para pruebas integradas
+## Entorno de integración
 
-La aplicación requiere `DATABASE_URL` y una conexión PostgreSQL con SSL configurado mediante el certificado incluido. Aún no hay un archivo `.env` configurado en esta copia de trabajo. Por eso las pruebas que consultan la base de datos no se han ejecutado ni se les asigna resultado. Antes de ejecutarlas se preparará una base separada de los datos reales y se registrará el commit probado.
+Se preparó una base PostgreSQL 16 aislada en Docker (`qa-biblioteca-sc02-db`) y se aplicaron, en orden, los cinco scripts SQL de `database/`. La conexión y las credenciales de prueba se guardan únicamente en el `.env` local, ignorado por Git. La aplicación admite `DB_SSL=false` solo para una conexión local fuera de producción; el comportamiento predeterminado conserva la validación del certificado TLS.
+
+## Ejecución EV-002
+
+- Comando: `npm test -- --reporters=default`.
+- Resultado observado: 6 suites aprobadas, 92 pruebas aprobadas y 21 omitidas por falta de cuentas opcionales de prueba.
+- Evidencia: [EV-002-suite-integrada.txt](../../evidencias/EV-002-suite-integrada.txt).
+
+## Ejecución EV-003
+
+Se crearon tres cuentas ficticias locales con los roles SuperAdmin, Auditor y Bibliotecario para habilitar los 21 casos omitidos. Las credenciales permanecen fuera de Git.
+
+- Comando: `npm test -- --reporters=default`.
+- Resultado observado: 6 suites aprobadas, **113 pruebas aprobadas, 0 fallidas y 0 omitidas**.
+- Evidencia: [EV-003-suite-completa.txt](../../evidencias/EV-003-suite-completa.txt).
+
+Las suites originales del sistema cubren principalmente seguridad, acceso y sesión. La ejecución aprobada todavía no sustituye la documentación de casos funcionales, regresión ni la prueba de usabilidad requerida para la entrega.

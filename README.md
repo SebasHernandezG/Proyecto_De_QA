@@ -25,7 +25,7 @@ La aplicación fue facilitada por la universidad para este proyecto. Su código 
 
 1. Instalar Node.js y PostgreSQL.
 2. Ejecutar `npm ci`.
-3. Copiar `.env.example` a `.env` y configurar una base PostgreSQL de pruebas y `SESSION_SECRET`. No subir `.env` ni credenciales.
+3. Copiar `.env.example` a `.env` y configurar una base PostgreSQL de pruebas y `SESSION_SECRET`. Para una base local sin TLS, establecer `DB_SSL=false`; esta opción solo se admite en `localhost` fuera de producción. No subir `.env` ni credenciales.
 4. Ejecutar, en orden, los archivos `database/01_estructura_inicial.sql` a `database/05_auditoria.sql`.
 5. Iniciar con `npm start` y abrir `http://localhost:3000`.
 6. Ejecutar las pruebas automatizadas con `npm test`.

@@ -1,0 +1,16 @@
+
+> biblioteca-universitaria@1.0.0 test
+> jest --runInBand --reporters=default
+
+PASS tests/seguridad.test.js (13.198 s)
+PASS tests/auditoria.test.js (6.543 s)
+PASS tests/permisos-seguridad.test.js
+PASS tests/biblioteca-seguridad.test.js
+PASS tests/sesion.test.js (62.123 s)
+PASS tests/validacion.unit.test.js
+
+Test Suites: 6 passed, 6 total
+Tests:       21 skipped, 92 passed, 113 total
+Snapshots:   0 total
+Time:        82.846 s
+Ran all test suites.
